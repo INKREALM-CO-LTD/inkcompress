@@ -1,0 +1,117 @@
+# Builds the release packages for every v* tag and attaches them to the GitHub release.
+# Windows: portable zip (app + CLI + ffmpeg LGPL shared build).
+# macOS: .dmg (app + CLI + static ffmpeg) for Apple Silicon and Intel.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # Build provenance: gh attestation verify <file> -R INKREALM-CO-LTD/inkcompress
+  id-token: write
+  attestations: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - name: ffmpeg (LGPL shared)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-dl
+          $bin = (Get-ChildItem ffmpeg-dl -Directory)[0].FullName
+          New-Item -ItemType Directory -Force vendor/ffmpeg-win64 | Out-Null
+          Copy-Item "$bin/bin/*" vendor/ffmpeg-win64/ -Exclude ffplay.exe
+          Copy-Item "$bin/LICENSE.txt" vendor/ffmpeg-win64/FFMPEG-LICENSE.txt
+      - name: test
+        shell: pwsh
+        run: |
+          $env:INKCOMPRESS_FFMPEG = "$PWD/vendor/ffmpeg-win64"
+          cd .app/shell/src-tauri
+          cargo test --lib
+      - run: node scripts/build-portable.mjs --ffmpeg vendor/ffmpeg-win64
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            release/*.zip
+            release/INKCOMPRESS-portable-win64/INKCOMPRESS.exe
+            release/INKCOMPRESS-portable-win64/inkcompress-cli.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.zip
+          body_path: .github/RELEASE_NOTES.md
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Both build on macos-latest (Apple Silicon); Intel is cross-compiled.
+          - { arch: arm64, target: aarch64-apple-darwin }
+          - { arch: x64, target: x86_64-apple-darwin }
+    runs-on: macos-latest
+    # One macOS build failing must not cancel the other.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: pnpm install --frozen-lockfile
+      - name: ffmpeg (static)
+        run: |
+          A=${{ matrix.arch == 'arm64' && 'arm64' || 'amd64' }}
+          curl -sSL -o ffmpeg.zip "https://ffmpeg.martin-riedl.de/redirect/latest/macos/$A/release/ffmpeg.zip"
+          curl -sSL -o ffprobe.zip "https://ffmpeg.martin-riedl.de/redirect/latest/macos/$A/release/ffprobe.zip"
+          mkdir -p vendor/ffmpeg-mac && unzip -o ffmpeg.zip -d vendor/ffmpeg-mac && unzip -o ffprobe.zip -d vendor/ffmpeg-mac
+          chmod +x vendor/ffmpeg-mac/ffmpeg vendor/ffmpeg-mac/ffprobe
+      - name: test
+        if: matrix.arch == 'arm64'
+        run: cd .app/shell/src-tauri && INKCOMPRESS_FFMPEG="$GITHUB_WORKSPACE/vendor/ffmpeg-mac" cargo test --lib
+      - name: build app
+        run: cd .app/shell && pnpm tauri build --bundles app --target ${{ matrix.target }}
+      - name: build CLI
+        run: cd .app/shell/src-tauri && cargo build --release --bin inkcompress-cli --target ${{ matrix.target }}
+      - name: dmg (app + CLI + ffmpeg)
+        run: |
+          OUT=".app/shell/src-tauri/target/${{ matrix.target }}/release"
+          APP="$OUT/bundle/macos/INKCOMPRESS.app"
+          cp "$OUT/inkcompress-cli" vendor/ffmpeg-mac/ffmpeg vendor/ffmpeg-mac/ffprobe "$APP/Contents/MacOS/"
+          mkdir -p dmg && cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
+          mkdir -p release
+          hdiutil create -volname INKCOMPRESS -srcfolder dmg -ov -format UDZO "release/INKCOMPRESS-macos-${{ matrix.arch }}.dmg"
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release/*.dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.dmg
+
+  # SHA-256 checksums of every release file, after all builds finish.
+  checksums:
+    needs: [windows, macos]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dl && cd dl
+          gh release download "${{ github.ref_name }}" -R "${{ github.repository }}" -p '*.zip' -p '*.dmg'
+          sha256sum * | tee ../SHA256SUMS.txt
+          cd .. && gh release upload "${{ github.ref_name }}" SHA256SUMS.txt -R "${{ github.repository }}" --clobber

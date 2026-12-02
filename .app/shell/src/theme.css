@@ -1,0 +1,42 @@
+/* Color tokens as "R G B" so Tailwind can apply opacity. Light: :root, dark: .dark */
+:root {
+  --c-page: 255 255 255;
+  --c-card: 255 255 255;
+  --c-raised: 245 245 247;
+  --c-sunken: 229 229 234;
+  --c-fg: 26 26 26;
+  --c-muted: 110 110 110;
+  --c-divider: 217 217 217;
+  --c-control: 138 138 138;
+  --c-brand: 250 104 11;
+  --c-brand-on: 255 255 255;
+  --c-brand-text: 196 78 0;
+  --c-focus: 110 110 110;
+  --c-ok-text: 4 120 87;
+  --c-ok-soft: 236 253 245;
+  --c-warn-text: 180 83 9;
+  --c-warn-soft: 254 252 232;
+  --c-bad-text: 194 14 77;
+  --c-bad-soft: 254 231 239;
+}
+
+.dark {
+  --c-page: 26 26 26;
+  --c-card: 36 36 36;
+  --c-raised: 46 46 46;
+  --c-sunken: 56 56 56;
+  --c-fg: 245 245 245;
+  --c-muted: 153 153 153;
+  --c-divider: 56 56 56;
+  --c-control: 120 120 120;
+  --c-brand: 250 104 11;
+  --c-brand-on: 255 255 255;
+  --c-brand-text: 255 140 78;
+  --c-focus: 138 138 138;
+  --c-ok-text: 110 231 183;
+  --c-ok-soft: 6 78 59;
+  --c-warn-text: 251 191 36;
+  --c-warn-soft: 113 63 18;
+  --c-bad-text: 248 113 160;
+  --c-bad-soft: 49 4 19;
+}

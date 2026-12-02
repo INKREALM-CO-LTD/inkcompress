@@ -1,0 +1,7 @@
+# Code of Conduct
+
+This project follows the [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+
+Be respectful and constructive. Harassment, insults and personal attacks are not accepted in issues, pull requests or any project space.
+
+Report unacceptable behaviour to **developer@inkrealm.co**. Reports are handled privately.

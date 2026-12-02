@@ -1,0 +1,13 @@
+name: เสนอความสามารถ / Feature request
+description: อยากให้โปรแกรมทำอะไรเพิ่ม · Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: ต้องการอะไร / What do you need
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: ทำไม / Why

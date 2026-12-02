@@ -1,0 +1,22 @@
+{
+  "name": "inkcompress-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @inkcompress/desktop-shell dev",
+    "build": "pnpm --filter @inkcompress/desktop-shell build",
+    "typecheck": "pnpm --filter @inkcompress/desktop-shell typecheck",
+    "test": "pnpm --filter @inkcompress/desktop-shell test",
+    "package:win": "pnpm --filter @inkcompress/desktop-shell package:win",
+    "check:rust": "pnpm --filter @inkcompress/desktop-shell check:rust",
+    "build:portable": "node scripts/build-portable.mjs --ffmpeg vendor/ffmpeg-win64",
+    "test:e2e": "node scripts/e2e-portable.mjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+release/
+target/
+*.log
+.DS_Store
+
+input/
+output/
+
+.env
+.env.local
+
+# ffmpeg binaries for local builds (see RELEASING.md)
+vendor/
+target-test/
+
+# Local working notes (not part of the published project)
+.claude/
+implement/
+docs/requirements.md
+docs/api/

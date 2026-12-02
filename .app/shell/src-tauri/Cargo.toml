@@ -1,0 +1,36 @@
+[package]
+name = "inkcompress"
+# Keep in step with .app/shell/package.json (the app version shown in the window and installers).
+version = "0.1.0"
+description = "Compress audio files to the INKREALM upload requirements"
+authors = ["INKREALM CO., LTD."]
+license = "MIT"
+repository = "https://github.com/INKREALM-CO-LTD/inkcompress"
+edition = "2021"
+publish = false
+default-run = "inkcompress"
+
+[lib]
+# "_lib" suffix: on Windows a lib and a bin with the same name collide (cargo #8519)
+name = "inkcompress_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "inkcompress-cli"
+path = "src/bin/inkcompress-cli.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2.4"
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

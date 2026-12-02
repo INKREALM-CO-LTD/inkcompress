@@ -1,0 +1,32 @@
+name: แจ้งปัญหา / Bug report
+description: โปรแกรมทำงานไม่ถูกต้อง · Something does not work
+labels: [bug]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: ระบบปฏิบัติการ / Operating system
+      options: [Windows 10, Windows 11, macOS (Apple Silicon), macOS (Intel)]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: รุ่นโปรแกรม / INKCOMPRESS version
+      placeholder: "0.1.0"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: เกิดอะไรขึ้น / What happened
+      description: ทำอะไร คาดว่าจะเป็นอย่างไร และเกิดอะไรขึ้นจริง · What you did, expected and saw
+    validations: { required: true }
+  - type: input
+    id: file
+    attributes:
+      label: ชนิดไฟล์เสียง / Audio file type
+      placeholder: "MP3 44.1 kHz stereo"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: ภาพหน้าจอ / Screenshot
+      description: ลากภาพมาวางได้ · Drag an image here
