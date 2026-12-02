@@ -3,12 +3,12 @@
 <p>
 <a href="https://github.com/INKREALM-CO-LTD/inkcompress/releases/latest/download/INKCOMPRESS-portable-win64.zip"><img alt="ดาวน์โหลดสำหรับ Windows" src="https://img.shields.io/badge/Windows-Download-EA580C?style=for-the-badge&logo=windows&logoColor=white&labelColor=1F2937" height="48" /></a>
 &nbsp;
-<a href="https://github.com/INKREALM-CO-LTD/inkcompress/releases/latest/download/INKCOMPRESS-macos-arm64.dmg"><img alt="ดาวน์โหลดสำหรับ Mac ชิป Apple" src="https://img.shields.io/badge/Mac%20(M1%E2%80%93M4)-Download-EA580C?style=for-the-badge&logo=apple&logoColor=white&labelColor=1F2937" height="48" /></a>
+<a href="https://github.com/INKREALM-CO-LTD/inkcompress/releases/latest/download/INKCOMPRESS-macos-arm64.dmg"><img alt="ดาวน์โหลดสำหรับ Mac ชิป Apple" src="https://img.shields.io/badge/macOS%20(Apple%20Silicon)-Download-EA580C?style=for-the-badge&logo=apple&logoColor=white&labelColor=1F2937" height="48" /></a>
 &nbsp;
-<a href="https://github.com/INKREALM-CO-LTD/inkcompress/releases/latest/download/INKCOMPRESS-macos-x64.dmg"><img alt="ดาวน์โหลดสำหรับ Mac Intel" src="https://img.shields.io/badge/Mac%20(Intel)-Download-EA580C?style=for-the-badge&logo=apple&logoColor=white&labelColor=1F2937" height="48" /></a>
+<a href="https://github.com/INKREALM-CO-LTD/inkcompress/releases/latest/download/INKCOMPRESS-macos-x64.dmg"><img alt="ดาวน์โหลดสำหรับ Mac Intel" src="https://img.shields.io/badge/macOS%20(Intel)-Download-EA580C?style=for-the-badge&logo=apple&logoColor=white&labelColor=1F2937" height="48" /></a>
 </p>
 
-ใช้ Mac แต่ไม่แน่ใจรุ่น: กดโลโก้ Apple มุมซ้ายบน แล้วเลือก About This Mac ถ้าเขียนว่า Apple M1–M4 ให้โหลดปุ่ม **Mac (M1–M4)** ถ้าเขียนว่า Intel ให้โหลดปุ่ม **Mac (Intel)**
+ใช้ Mac แต่ไม่แน่ใจรุ่น: กดโลโก้ Apple มุมซ้ายบน แล้วเลือก About This Mac ถ้าเขียนว่า Apple M1–M4 ให้โหลดปุ่ม **macOS (Apple Silicon)** ถ้าเขียนว่า Intel ให้โหลดปุ่ม **macOS (Intel)**
 
 ## เริ่มใช้ 3 ขั้น
 
