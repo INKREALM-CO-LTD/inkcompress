@@ -56,9 +56,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Both build on macos-latest (Apple Silicon); Intel is cross-compiled.
+          # Apple Silicon only (Intel builds dropped 16 Dec 2026 to save CI minutes).
           - { arch: arm64, target: aarch64-apple-darwin }
-          - { arch: x64, target: x86_64-apple-darwin }
     runs-on: macos-latest
     # One macOS build failing must not cancel the other.
     continue-on-error: true
